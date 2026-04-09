@@ -1,0 +1,46 @@
+@model projectweb.Models.Block
+
+@{
+    ViewData["Title"] = "حذف مجموعة";
+}
+
+<div dir="rtl" class="container-fluid py-3">
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <div class="border-bottom pb-2 mb-3">
+                <h5 class="fw-bold mb-0 text-danger">تأكيد حذف المجموعة</h5>
+            </div>
+
+            <div class="alert alert-warning p-3 mb-3 border-0 small">
+                <i class="bi bi-exclamation-triangle-fill"></i>
+                <strong>تنبيه:</strong> هل أنت متأكد من حذف المجموعة (@Model.BlockName)؟ سيؤدي هذا إلى إزالة كافة الجداول المرتبطة بها.
+            </div>
+
+            <div class="card border border-danger shadow-sm mb-4">
+                <div class="card-body p-0">
+                    <table class="table table-bordered mb-0">
+                        <tbody>
+                            <tr>
+                                <th class="bg-light text-secondary small w-25 px-4 py-2">اسم المجموعة</th>
+                                <td class="px-4 py-2 fw-bold">@Model.BlockName</td>
+                            </tr>
+                            <tr>
+                                <th class="bg-light text-secondary small px-4 py-2">القاعة</th>
+                                <td class="px-4 py-2">@(Model.Hall?.HallName ?? "-")</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <form asp-action="Delete" method="post">
+                @Html.AntiForgeryToken()
+                <input type="hidden" asp-for="BlockID" />
+                <div class="d-flex gap-2">
+                    <button type="submit" class="btn btn-danger px-4">تأكيد الحذف النهائي</button>
+                    <a asp-action="Index" class="btn btn-light border px-4">إلغاء والرجوع</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>

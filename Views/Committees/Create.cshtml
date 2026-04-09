@@ -1,0 +1,84 @@
+@model projectweb.Models.Committee
+
+@{
+    ViewData["Title"] = "إضافة لجنة";
+}
+
+<div dir="rtl" class="container-fluid py-3">
+    <div class="row justify-content-center">
+        <div class="col-lg-10">
+            <div class="border-bottom pb-2 mb-3">
+                <h5 class="fw-bold mb-0 text-dark">إضافة لجنة جديدة</h5>
+            </div>
+
+            <div class="card border-0 shadow-sm">
+                <div class="card-body p-4">
+                    <form asp-action="Create" method="post">
+                        @Html.AntiForgeryToken()
+                        <div asp-validation-summary="ModelOnly" class="alert alert-danger py-2 small mb-3"></div>
+
+                        <div class="row g-3 mb-3">
+                            <div class="col-md-4">
+                                <label asp-for="CommitteeNumber" class="form-label small fw-bold text-secondary">رقم اللجنة</label>
+                                <input asp-for="CommitteeNumber" class="form-control" type="number" />
+                                <span asp-validation-for="CommitteeNumber" class="text-danger small"></span>
+                            </div>
+
+                            <div class="col-md-4">
+                                <label asp-for="BlockID" class="form-label small fw-bold text-secondary">المجموعة الأكاديمية</label>
+                                <select asp-for="BlockID" class="form-select" asp-items="ViewBag.BlockID">
+                                    <option value="">-- اختر المجموعة --</option>
+                                </select>
+                                <span asp-validation-for="BlockID" class="text-danger small"></span>
+                            </div>
+
+                            <div class="col-md-4">
+                                <label asp-for="StatusOfCommittee" class="form-label small fw-bold text-secondary">حالة اللجنة</label>
+                                <select asp-for="StatusOfCommittee" class="form-select">
+                                    <option value="Active">نشطة</option>
+                                    <option value="Inactive">غير نشطة</option>
+                                </select>
+                                <span asp-validation-for="StatusOfCommittee" class="text-danger small"></span>
+                            </div>
+                        </div>
+
+                        <div class="row g-3 mb-4">
+                            <div class="col-md-3">
+                                <label asp-for="RequiredObservers" class="form-label small fw-bold text-secondary">عدد المراقبين</label>
+                                <input asp-for="RequiredObservers" class="form-control" type="number" />
+                                <span asp-validation-for="RequiredObservers" class="text-danger small"></span>
+                            </div>
+
+                            <div class="col-md-3">
+                                <label asp-for="RequiredMentors" class="form-label small fw-bold text-secondary">عدد المشرفين</label>
+                                <input asp-for="RequiredMentors" class="form-control" type="number" />
+                                <span asp-validation-for="RequiredMentors" class="text-danger small"></span>
+                            </div>
+
+                            <div class="col-md-3">
+                                <label asp-for="RequiredHeads" class="form-label small fw-bold text-secondary">عدد الرؤساء</label>
+                                <input asp-for="RequiredHeads" class="form-control" type="number" />
+                                <span asp-validation-for="RequiredHeads" class="text-danger small"></span>
+                            </div>
+
+                            <div class="col-md-3">
+                                <label asp-for="NumberOfStudent" class="form-label small fw-bold text-secondary">عدد الطلاب</label>
+                                <input asp-for="NumberOfStudent" class="form-control" type="number" />
+                                <span asp-validation-for="NumberOfStudent" class="text-danger small"></span>
+                            </div>
+                        </div>
+
+                        <div class="border-top pt-3 d-flex gap-2">
+                            <button type="submit" class="btn btn-primary px-4">حفظ البيانات</button>
+                            <a asp-action="Index" class="btn btn-light px-4 border">إلغاء</a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

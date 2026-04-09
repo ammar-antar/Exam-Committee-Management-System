@@ -1,0 +1,282 @@
+﻿@using Microsoft.AspNetCore.Identity
+@inject SignInManager<IdentityUser> SignInManager
+@inject UserManager<IdentityUser> UserManager
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - البوابة الأكاديمية</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/lib/bootstrap-icons/font/bootstrap-icons.css" />
+
+    <style>
+        :root {
+            --primary-navy: #0c2340;
+            --secondary-gray: #f4f6f9;
+        }
+
+        body {
+            font-family: 'Cairo', 'Tajawal', 'Almarai', 'Amiri', sans-serif;
+            background-color: var(--secondary-gray);
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh; 
+        }
+
+        /* ===== NAVBAR ===== */
+
+        .navbar-academic {
+            background-color: var(--primary-navy);
+            box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+        }
+
+        .navbar-brand {
+            font-size: 1rem;
+            font-weight: 600;
+        }
+
+            .navbar-brand i {
+                font-size: 1.2rem;
+            }
+
+        .navbar-academic .nav-link {
+            color: rgba(255, 255, 255, 0.85);
+            font-size: 0.9rem;
+            font-weight: 500;
+            padding: 0.35rem 0.7rem;
+            border-radius: 4px;
+            transition: 0.2s;
+        }
+
+            .navbar-academic .nav-link:hover {
+                color: #fff;
+                background-color: rgba(255,255,255,0.08);
+            }
+
+        .navbar-nav .nav-item {
+            margin-left: 0.4rem;
+        }
+
+        /* ===== Dropdown ===== */
+        .navbar-academic .dropdown-menu {
+            border-radius: 8px;
+            padding: 6px;
+            min-width: 180px;
+            box-shadow: 0 6px 16px rgba(0,0,0,0.1);
+            margin-top: 6px !important;
+        }
+
+        .navbar-academic .dropdown-item {
+            font-size: 0.85rem;
+            padding: 6px 10px;
+            border-radius: 4px;
+        }
+
+            .navbar-academic .dropdown-item:hover {
+                background-color: #f1f4f8;
+                color: #0c2340;
+            }
+
+            .navbar-academic .dropdown-item i {
+                font-size: 0.9rem;
+                margin-left: 6px;
+            }
+
+        .navbar-nav .nav-link.active, .navbar-nav .nav-link.show {
+            color: var(--secondary-gray) !important;
+        }
+        /* ===== Toggler ===== */
+        .navbar-toggler {
+            border: none;
+            color: white;
+        }
+
+        /* ===== User ===== */
+        .user-name {
+            font-size: 0.8rem;
+            color: rgba(255,255,255,0.7);
+            margin-left: 10px;
+        }
+
+        .btn-sm {
+            font-size: 0.75rem;
+            padding: 0.25rem 0.6rem;
+        }
+
+        main {
+            flex: 1;
+        }
+
+        .footer-academic {
+            background-color: #ffffff;
+            border-top: 1px solid #e9ecef;
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-academic py-2">
+        <div class="container-fluid">
+
+            <!-- Logo -->
+            <a class="navbar-brand text-white d-flex align-items-center" asp-controller="Home" asp-action="Index">
+                <i class="bi bi-building-columns me-1"></i>
+                البوابة الأكاديمية
+            </a>
+
+            <!-- Mobile Button -->
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarContent">
+                <i class="bi bi-list fs-4"></i>
+            </button>
+
+            <!-- Content -->
+            <div class="collapse navbar-collapse" id="navbarContent">
+
+                <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+
+                    @if (User.IsInRole("Admin"))
+                    {
+                        <!-- الرئيسية -->
+                        <li class="nav-item">
+                            <a class="nav-link" asp-controller="Home" asp-action="Index">
+                                <i class="bi bi-grid"></i> الرئيسية
+                            </a>
+                        </li>
+
+                        <!-- الموارد البشرية -->
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle" data-bs-toggle="dropdown">
+                                <i class="bi bi-people"></i> الموارد البشرية
+                            </a>
+                            <ul class="dropdown-menu">
+                                <li>
+                                    <a class="dropdown-item text-end" asp-controller="Staff" asp-action="Index">
+                                        <i class="bi bi-person-badge"></i> الموظفين
+                                    </a>
+                                </li>
+                                <li>
+                                    <a class="dropdown-item text-end" asp-controller="Students" asp-action="Index">
+                                        <i class="bi bi-mortarboard"></i> الطلاب
+                                    </a>
+                                </li>
+                                <li><hr class="dropdown-divider"></li>
+                                <li>
+                                    <a class="dropdown-item text-end" asp-controller="Relative" asp-action="Index">
+                                        <i class="bi bi-diagram-2"></i> صلات القرابة
+                                    </a>
+                                </li>
+                            </ul>
+                        </li>
+
+                        <!-- تنظيم الامتحانات -->
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle" data-bs-toggle="dropdown">
+                                <i class="bi bi-building"></i> تنظيم الامتحانات
+                            </a>
+                            <ul class="dropdown-menu">
+                                <li>
+                                    <a class="dropdown-item text-end" asp-controller="Halls" asp-action="Index">
+                                        <i class="bi bi-door-open"></i> القاعات
+                                    </a>
+                                </li>
+                                <li>
+                                    <a class="dropdown-item text-end" asp-controller="Blocks" asp-action="Index">
+                                        <i class="bi bi-collection"></i> المجموعات
+                                    </a>
+                                </li>
+                                <li>
+                                    <a class="dropdown-item text-end" asp-controller="Committees" asp-action="Index">
+                                        <i class="bi bi-clipboard-check"></i> اللجان
+                                    </a>
+                                </li>
+                                <li>
+                                    <a class="dropdown-item text-end" asp-controller="Exam" asp-action="Index">
+                                        <i class="bi bi-journal-text"></i> الامتحانات
+                                    </a>
+                                </li>
+                            </ul>
+                        </li>
+
+                        <!-- التوزيع -->
+                        <li class="nav-item">
+                            <a class="nav-link" asp-controller="Assignment" asp-action="Index">
+                                <i class="bi bi-cpu"></i> التوزيع
+                            </a>
+                        </li>
+
+                        <!-- التقارير -->
+                        <li class="nav-item">
+                            <a class="nav-link" asp-controller="Report" asp-action="Index">
+                                <i class="bi bi-bar-chart"></i> التقارير
+                            </a>
+                        </li>
+                    }
+                    else if (User.IsInRole("Staff"))
+                    {
+                        <li class="nav-item">
+                            <a class="nav-link" asp-controller="StaffPortal" asp-action="Index">
+                                <i class="bi bi-calendar-check"></i> جدول المراقبة
+                            </a>
+                        </li>
+                    }
+                    else if (User.IsInRole("Student"))
+                    {
+                        <li class="nav-item">
+                            <a class="nav-link" asp-controller="StudentPortal" asp-action="Index">
+                                <i class="bi bi-person-badge"></i> بيانات اللجنة
+                            </a>
+                        </li>
+                    }
+
+                </ul>
+
+                <!-- User -->
+                <div class="d-flex align-items-center">
+
+                    @if (SignInManager.IsSignedIn(User))
+                    {
+                        <span class="user-name">
+                            <i class="bi bi-person-circle"></i> @User.Identity.Name
+                        </span>
+
+                        <form asp-controller="Account" asp-action="Logout" method="post" class="d-inline">
+                            <button class="btn btn-outline-light px-4 btn-sm me-3">
+                                خروج
+                            </button>
+                        </form>
+                    }
+                    else
+                    {
+                        <a class="btn btn-light btn-sm px-4 ms-3" asp-controller="Account" asp-action="Login">تسجيل دخول</a>
+                        <a class="btn btn-outline-light px-4 btn-sm" asp-controller="Account" asp-action="Register">انشاء حساب</a>
+                    }
+
+                </div>
+
+            </div>
+        </div>
+    </nav>
+
+    <main role="main" class="container pb-5">
+        @RenderBody()
+    </main>
+
+    <footer class="footer-academic py-3 mt-auto">
+        <div class="container text-center">
+            <span class="text-muted small fw-semibold">
+                &copy; @DateTime.Now.Year - نظام إدارة لجان الامتحانات الأكاديمية.
+            </span>
+        </div>
+    </footer>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    <script src="~/js/validation.js" asp-append-version="true"></script>
+
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

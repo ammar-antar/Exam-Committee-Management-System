@@ -1,0 +1,79 @@
+@model projectweb.Models.Student
+
+@{
+    ViewData["Title"] = "إضافة طالب";
+}
+
+<div dir="rtl" class="container-fluid py-3">
+    <div class="row justify-content-center">
+        <div class="col-lg-10">
+            <div class="border-bottom pb-2 mb-3">
+                <h5 class="fw-bold mb-0 text-dark">إضافة طالب جديد للنظام</h5>
+            </div>
+
+            <div class="card border-0 shadow-sm">
+                <div class="card-body p-4">
+                    <form asp-action="Create" method="post">
+                        @Html.AntiForgeryToken()
+                        <div asp-validation-summary="ModelOnly" class="alert alert-danger py-2 small mb-3"></div>
+                        @if (ViewBag.ErrorMessage != null)
+                        {
+                            <div class="alert alert-warning small mb-3">@Html.Raw(ViewBag.ErrorMessage)</div>
+                        }
+
+                        <div class="row g-3 mb-3">
+                            <div class="col-md-6">
+                                <label asp-for="FullName" class="form-label small fw-bold text-secondary">الاسم الكامل</label>
+                                <input asp-for="FullName" class="form-control" placeholder="أدخل اسم الطالب رباعي" />
+                                <span asp-validation-for="FullName" class="text-danger small"></span>
+                            </div>
+
+                            <div class="col-md-6">
+                                <label asp-for="NationalId" class="form-label small fw-bold text-secondary">الرقم القومي</label>
+                                <input asp-for="NationalId" class="form-control" dir="ltr" />
+                                <span asp-validation-for="NationalId" class="text-danger small"></span>
+                            </div>
+                        </div>
+
+                        <div class="row g-3 mb-4">
+                            <div class="col-md-4">
+                                <label asp-for="AcademicYear" class="form-label small fw-bold text-secondary">السنة الدراسية</label>
+                                <select asp-for="AcademicYear" class="form-select">
+                                    <option value="">-- اختر السنة --</option>
+                                    <option value="1">الأولى</option>
+                                    <option value="2">الثانية</option>
+                                    <option value="3">الثالثة</option>
+                                    <option value="4">الرابعة</option>
+                                </select>
+                                <span asp-validation-for="AcademicYear" class="text-danger small"></span>
+                            </div>
+
+                            <div class="col-md-4">
+                                <label asp-for="SeatNumber" class="form-label small fw-bold text-secondary">رقم المقعد</label>
+                                <input asp-for="SeatNumber" class="form-control" type="number" />
+                                <span asp-validation-for="SeatNumber" class="text-danger small"></span>
+                            </div>
+
+                            <div class="col-md-4">
+                                <label asp-for="CommitteeId" class="form-label small fw-bold text-secondary">اللجنة الأكاديمية</label>
+                                <select asp-for="CommitteeId" class="form-select" asp-items="ViewBag.CommitteeId">
+                                    <option value="">-- غير محدد (اختياري) --</option>
+                                </select>
+                                <span asp-validation-for="CommitteeId" class="text-danger small"></span>
+                            </div>
+                        </div>
+
+                        <div class="border-top pt-3 d-flex gap-2">
+                            <button type="submit" class="btn btn-primary px-4">حفظ البيانات</button>
+                            <a asp-action="Index" class="btn btn-light px-4 border">إلغاء</a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

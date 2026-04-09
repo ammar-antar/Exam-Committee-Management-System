@@ -1,0 +1,134 @@
+﻿@model RegisterViewModel
+
+@{
+    ViewData["Title"] = "إنشاء حساب جديد";
+}
+
+<style>
+    body {
+        background-color: #f4f6f9;
+    }
+
+    .register-card {
+        border: none;
+        border-radius: 12px;
+        box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
+        overflow: hidden;
+    }
+
+    .academic-navy {
+        background-color: #0c2340 !important;
+    }
+
+    .text-navy {
+        color: #0c2340 !important;
+    }
+
+    .form-control, .form-select {
+        border-radius: 6px;
+        padding: 0.65rem 0.9rem;
+        background-color: #fafbfc;
+        border: 1px solid #ced4da;
+        transition: all 0.3s ease;
+    }
+
+        .form-control:focus, .form-select:focus {
+            border-color: #0c2340;
+            box-shadow: 0 0 0 0.25rem rgba(12, 35, 64, 0.15);
+            background-color: #ffffff;
+        }
+
+    .btn-register {
+        background-color: #0c2340;
+        color: #ffffff;
+        border-radius: 6px;
+        padding: 0.75rem 1rem;
+        transition: all 0.3s ease;
+    }
+
+        .btn-register:hover {
+            background-color: #071628;
+            color: #ffffff;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(12, 35, 64, 0.2);
+        }
+
+    .custom-alert {
+        border-right: 4px solid #dc3545;
+        background-color: #fff8f8;
+    }
+</style>
+
+<div class="container d-flex align-items-center justify-content-center" style="min-height: 80vh;">
+    <div class="col-12 col-md-8 col-lg-6 mt-3">
+
+        <div class="card register-card">
+            <div class="academic-navy" style="height: 5px;"></div>
+
+            <div class="card-body p-4 p-md-4 text-center">
+
+                <h4 class="fw-bold text-navy mb-1">نظام إدارة لجان الامتحانات</h4>
+                <p class="text-muted small mb-3">إنشاء حساب جديد</p>
+
+                <hr class="text-muted opacity-25 mb-3">
+
+                <form asp-action="Register" method="post" class="text-end">
+                    <div asp-validation-summary="ModelOnly" class="alert custom-alert text-danger small mb-3 py-2 px-3 text-end" role="alert"></div>
+
+                    <div class="mb-3 text-end">
+                        <label asp-for="FullName" class="form-label fw-semibold text-secondary small">الاسم الكامل</label>
+                        <input asp-for="FullName" class="form-control text-end" placeholder="أدخل الاسم" dir="rtl" />
+                        <span asp-validation-for="FullName" class="text-danger small mt-1 d-block text-end"></span>
+                    </div>
+
+                    <div class="mb-3 text-end">
+                        <label asp-for="Email" class="form-label fw-semibold text-secondary small">البريد الإلكتروني </label>
+                        <input asp-for="Email" class="form-control text-end" placeholder="مثال: Ahmad@university.edu" dir="rtl" />
+                        <span asp-validation-for="Email" class="text-danger small mt-1 d-block text-end"></span>
+                    </div>
+
+                    <div class="mb-3 text-end">
+                        <label asp-for="SelectedRole" class="form-label fw-semibold text-secondary small">نوع الحساب</label>
+                        <select asp-for="SelectedRole" class="form-select text-center" dir="rtl">
+                            <option value="" disabled selected>-- اختر نوع المستخدم --</option>
+                            <option value="Student">طالب (اطلاع فقط)</option>
+                            <option value="Staff">موظف / مراقب</option>
+                        </select>
+                        <span asp-validation-for="SelectedRole" class="text-danger small mt-1 d-block text-end"></span>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-6 mb-3 text-end">
+                            <label asp-for="Password" class="form-label fw-semibold text-secondary small">كلمة المرور</label>
+                            <input asp-for="Password" class="form-control text-end" type="password" placeholder="••••••••" dir="rtl" />
+                            <span asp-validation-for="Password" class="text-danger small mt-1 d-block text-end"></span>
+                        </div>
+                        <div class="col-md-6 mb-3 text-end">
+                            <label asp-for="ConfirmPassword" class="form-label fw-semibold text-secondary small">تأكيد كلمة المرور</label>
+                            <input asp-for="ConfirmPassword" class="form-control text-end" type="password" placeholder="••••••••" dir="rtl" />
+                            <span asp-validation-for="ConfirmPassword" class="text-danger small mt-1 d-block text-end"></span>
+                        </div>
+                    </div>
+
+                    <hr class="my-3">
+
+                    <div class="d-grid gap-2">
+                        <button type="submit" class="btn btn-register fw-bold">
+                            إنشاء حساب
+                        </button>
+                    </div>
+
+                    <div class="text-center mt-3">
+                        <span class="text-muted small">لديك حساب بالفعل؟</span>
+                        <a asp-action="Login" class="text-decoration-none text-navy small fw-semibold me-1">تسجيل الدخول</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="~/lib/jquery-validation/dist/jquery.validate.min.js"></script>
+    <script src="~/lib/jquery-validation-unobtrusive/jquery.validate.unobtrusive.min.js"></script>
+}

@@ -1,0 +1,44 @@
+@model projectweb.Models.Hall
+
+@{
+    ViewData["Title"] = "تفاصيل القاعة";
+}
+
+<div dir="rtl" class="container-fluid py-3">
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <div class="d-flex justify-content-between align-items-center border-bottom pb-2 mb-3">
+                <h5 class="fw-bold mb-0 text-dark">البطاقة التعريفية للقاعة</h5>
+                <a asp-action="Index" class="btn btn-light border btn-sm px-3">الرجوع للقائمة</a>
+            </div>
+
+            <div class="card border-0 shadow-sm">
+                <div class="card-body p-0">
+                    <table class="table table-bordered mb-0">
+                        <tbody>
+                            <tr>
+                                <th class="bg-light text-secondary small w-25 align-middle px-4 py-3">اسم / رقم القاعة</th>
+                                <td class="align-middle fw-bold px-4">@Model.HallName</td>
+                            </tr>
+                            <tr>
+                                <th class="bg-light text-secondary small align-middle px-4 py-3">المبنى</th>
+                                <td class="align-middle px-4">@(string.IsNullOrEmpty(Model.Building) ? "غير محدد" : Model.Building)</td>
+                            </tr>
+                            <tr>
+                                <th class="bg-light text-secondary small align-middle px-4 py-3">الطابق</th>
+                                <td class="align-middle px-4">@Model.Floor</td>
+                            </tr>
+                            <tr>
+                                <th class="bg-light text-secondary small align-middle px-4 py-3">المشرف الحالي</th>
+                                <td class="align-middle px-4">@(Model.HallSupervisor?.FullName ?? "لا يوجد مشرف معين حالياً")</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="card-footer bg-white border-top p-3 text-end">
+                    <a asp-action="Edit" asp-route-id="@Model.HallId" class="btn btn-primary px-4">تعديل البيانات</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

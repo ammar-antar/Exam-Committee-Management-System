@@ -1,0 +1,27 @@
+﻿@model projectweb.ViewModel.RoleViewModel
+
+@{
+    ViewData["Title"] = "إضافة دور";
+}
+
+<div class="card p-3">
+    <h5 class="mb-3">إضافة دور جديد</h5>
+
+    <form asp-action="AddRole" method="post" class="text-end">
+        <div asp-validation-summary="ModelOnly" class="text-danger small mb-2"></div>
+
+        <div class="mb-3">
+            <label asp-for="RoleType" class="form-label small fw-semibold"></label>
+            <input asp-for="RoleType" class="form-control" placeholder="أدخل اسم الدور" />
+            <span asp-validation-for="RoleType" class="text-danger small d-block mt-1"></span>
+        </div>
+
+        <div class="d-grid">
+            <button type="submit" class="btn btn-primary">حفظ</button>
+        </div>
+    </form>
+</div>
+
+@section Scripts {
+    @{ await Html.RenderPartialAsync("_ValidationScriptsPartial"); }
+}

@@ -1,0 +1,48 @@
+﻿@{
+    ViewData["Title"] = "بياناتي الامتحانية";
+}
+
+<div class="container py-5">
+    <div class="row">
+        <div class="col-md-4">
+            <div class="card shadow-sm border-0 text-center p-4">
+                <i class="bi bi-person-badge text-navy fs-1 mb-3"></i>
+                <h5 class="fw-bold">مرحباً، @User.Identity.Name</h5>
+                <p class="text-muted small">رقم الطالب الأكاديمي: #20261001</p>
+                <hr>
+                <div class="d-grid">
+                    <button class="btn btn-outline-dark btn-sm">تعديل الملف الشخصي</button>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-8">
+            <div class="card shadow-sm border-0">
+                <div class="card-header bg-white py-3">
+                    <h5 class="mb-0 fw-bold"><i class="bi bi-calendar3 me-2 text-primary"></i>توزيع اللجنة الامتحانية</h5>
+                </div>
+                <div class="card-body">
+                    <table class="table table-hover align-middle">
+                        <thead class="table-light">
+                            <tr>
+                                <th>المادة</th>
+                                <th>التاريخ</th>
+                                <th>اللجنة</th>
+                                <th>القاعة</th>
+                                <th>المقعد</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>هندسة البرمجيات</td>
+                                <td>2026-05-20</td>
+                                <td class="fw-bold">لجنة (أ)</td>
+                                <td>قاعة 101</td>
+                                <td class="text-danger fw-bold">14</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

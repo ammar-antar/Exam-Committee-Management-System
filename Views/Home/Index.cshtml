@@ -1,0 +1,167 @@
+﻿@{
+    ViewData["Title"] = "لوحة التحكم الرئيسية";
+}
+
+<style>
+    .dash-card {
+        transition: all 0.3s ease;
+        border-radius: 15px;
+        background: #ffffff;
+    }
+
+        .dash-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 20px rgba(12, 35, 64, 0.1) !important;
+        }
+
+    .icon-box {
+        width: 70px;
+        height: 70px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 12px;
+        margin: 0 auto 1.5rem;
+    }
+
+    .text-navy {
+        color: #0c2340;
+    }
+
+    .btn-enter {
+        border-radius: 8px;
+        padding: 8px 25px;
+        font-weight: bold;
+    }
+</style>
+
+<div class="container py-5" dir="rtl">
+    <div class="text-center mb-5">
+        <h2 class="fw-bold text-navy">بوابة الإدارة المركزية</h2>
+        <p class="text-muted">نظام إدارة لجان الامتحانات وتوزيع المراقبين</p>
+        <div class="d-flex justify-content-center">
+            <hr style="width: 50px; height: 3px; background: #0c2340; opacity: 1;">
+        </div>
+    </div>
+
+    <div class="row g-4">
+
+        <div class="col-md-6 col-lg-4">
+            <div class="card border-0 shadow-sm dash-card text-center p-4">
+                <div class="card-body">
+                    <div class="icon-box bg-primary bg-opacity-10 text-primary">
+                        <i class="bi bi-people-fill fs-1"></i>
+                    </div>
+                    <h5 class="card-title fw-bold text-navy">إدارة الموظفين</h5>
+                    <p class="text-muted small mb-4">تسجيل بيانات أعضاء هيئة التدريس والمراقبين وتحديد تخصصاتهم.</p>
+                    <a asp-controller="Staff" asp-action="Index" class="btn btn-primary btn-enter shadow-sm">دخول النظام</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-6 col-lg-4">
+            <div class="card border-0 shadow-sm dash-card text-center p-4">
+                <div class="card-body">
+                    <div class="icon-box bg-success bg-opacity-10 text-success">
+                        <i class="bi bi-mortarboard-fill fs-1"></i>
+                    </div>
+                    <h5 class="card-title fw-bold text-navy">إدارة الطلاب</h5>
+                    <p class="text-muted small mb-4">إضافة وتعديل بيانات الطلاب، أرقام الجلوس، والمستويات الدراسية.</p>
+                    <a asp-controller="Students" asp-action="Index" class="btn btn-success btn-enter shadow-sm">دخول النظام</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-6 col-lg-4">
+            <div class="card border-0 shadow-sm dash-card text-center p-4">
+                <div class="card-body">
+                    <div class="icon-box bg-warning bg-opacity-10 text-warning">
+                        <i class="bi bi-diagram-2-fill fs-1"></i>
+                    </div>
+                    <h5 class="card-title fw-bold text-navy">صلات القرابة</h5>
+                    <p class="text-muted small mb-4">إدارة قواعد منع المراقبة بناءً على صلات القرابة بين الموظف والطالب.</p>
+                    <a asp-controller="Relative" asp-action="Index" class="btn btn-warning btn-enter shadow-sm text-dark">دخول النظام</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-6 col-lg-4">
+            <div class="card border-0 shadow-sm dash-card text-center p-4">
+                <div class="card-body">
+                    <div class="icon-box bg-info bg-opacity-10 text-info">
+                        <i class="bi bi-building-fill fs-1"></i>
+                    </div>
+                    <h5 class="card-title fw-bold text-navy">إدارة القاعات</h5>
+                    <p class="text-muted small mb-4">تعريف القاعات والمدرجات، تحديد السعة الاستيعابية لكل قاعة.</p>
+                    <a asp-controller="Halls" asp-action="Index" class="btn btn-info btn-enter shadow-sm text-white">دخول النظام</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-6 col-lg-4">
+            <div class="card border-0 shadow-sm dash-card text-center p-4">
+                <div class="card-body">
+                    <div class="icon-box bg-secondary bg-opacity-10 text-secondary">
+                        <i class="bi bi-collection-fill fs-1"></i>
+                    </div>
+                    <h5 class="card-title fw-bold text-navy">إدارة المجموعات</h5>
+                    <p class="text-muted small mb-4">تقسيم اللجان إلى مجموعات (Blocks) لتسهيل عملية التوزيع الجغرافي.</p>
+                    <a asp-controller="Blocks" asp-action="Index" class="btn btn-secondary btn-enter shadow-sm text-white">دخول النظام</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-6 col-lg-4">
+            <div class="card border-0 shadow-sm dash-card text-center p-4">
+                <div class="card-body">
+                    <div class="icon-box bg-danger bg-opacity-10 text-danger">
+                        <i class="bi bi-clipboard-check-fill fs-1"></i>
+                    </div>
+                    <h5 class="card-title fw-bold text-navy">إدارة اللجان</h5>
+                    <p class="text-muted small mb-4">إنشاء لجان الامتحانات وربطها بالقاعات وتوزيع الطلاب عليها.</p>
+                    <a asp-controller="Committees" asp-action="Index" class="btn btn-danger btn-enter shadow-sm">دخول النظام</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-6 col-lg-4">
+            <div class="card border-0 shadow-sm dash-card text-center p-4">
+                <div class="card-body">
+                    <div class="icon-box bg-dark bg-opacity-10 text-dark">
+                        <i class="bi bi-journal-text fs-1"></i>
+                    </div>
+                    <h5 class="card-title fw-bold text-navy">إدارة الامتحانات</h5>
+                    <p class="text-muted small mb-4">جدولة مواعيد الامتحانات، تحديد الفترات الزمنية والمواد الدراسية.</p>
+                    <a asp-controller="Exam" asp-action="Index" class="btn btn-dark btn-enter shadow-sm">دخول النظام</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-6 col-lg-4">
+            <div class="card border-0 shadow-sm dash-card text-center p-4" style="background: linear-gradient(145deg, #ffffff, #f1f8ff);">
+                <div class="card-body">
+                    <div class="icon-box bg-primary text-white shadow-sm">
+                        <i class="bi bi-cpu-fill fs-1"></i>
+                    </div>
+                    <h5 class="card-title fw-bold text-navy">التوزيع الذكي</h5>
+                    <p class="text-muted small mb-4">خوارزمية التوزيع التلقائي للمراقبين على اللجان مع مراعاة القواعد.</p>
+                    <a asp-controller="Assignment" asp-action="Index" class="btn btn-outline-primary btn-enter fw-bold border-2">بدء التوزيع</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-6 col-lg-4">
+            <div class="card border-0 shadow-sm dash-card text-center p-4">
+                <div class="card-body">
+                    <div class="icon-box bg-light text-navy border">
+                        <i class="bi bi-bar-chart-fill fs-1"></i>
+                    </div>
+                    <h5 class="card-title fw-bold text-navy">مركز التقارير</h5>
+                    <p class="text-muted small mb-4">توليد كشوفات الندب، كشوف حضور الطلاب، وجداول المراقبة النهائية.</p>
+                    <a asp-controller="Report" asp-action="Index" class="btn btn-outline-dark btn-enter border-2">عرض التقارير</a>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>

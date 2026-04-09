@@ -1,0 +1,62 @@
+@model projectweb.Models.Hall
+
+@{
+    ViewData["Title"] = "تعديل قاعة";
+}
+
+<div dir="rtl" class="container-fluid py-3">
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <div class="border-bottom pb-2 mb-3">
+                <h5 class="fw-bold mb-0 text-dark">تعديل بيانات القاعة</h5>
+            </div>
+
+            <div class="card border-0 shadow-sm">
+                <div class="card-body p-4">
+                    <form asp-action="Edit" method="post">
+                        @Html.AntiForgeryToken()
+                        <input type="hidden" asp-for="HallId" />
+                        <div asp-validation-summary="ModelOnly" class="alert alert-danger py-2 small mb-3"></div>
+
+                        <div class="row g-3 mb-4">
+                            <div class="col-md-6">
+                                <label asp-for="HallName" class="form-label small fw-bold text-secondary">اسم أو رقم القاعة</label>
+                                <input asp-for="HallName" class="form-control" />
+                                <span asp-validation-for="HallName" class="text-danger small"></span>
+                            </div>
+
+                            <div class="col-md-6">
+                                <label asp-for="Building" class="form-label small fw-bold text-secondary">المبنى</label>
+                                <input asp-for="Building" class="form-control" />
+                                <span asp-validation-for="Building" class="text-danger small"></span>
+                            </div>
+
+                            <div class="col-md-6">
+                                <label asp-for="Floor" class="form-label small fw-bold text-secondary">الطابق</label>
+                                <input asp-for="Floor" class="form-control" type="number" />
+                                <span asp-validation-for="Floor" class="text-danger small"></span>
+                            </div>
+
+                            <div class="col-md-6">
+                                <label asp-for="HallSupervisorID" class="form-label small fw-bold text-secondary">مشرف القاعة</label>
+                                <select asp-for="HallSupervisorID" class="form-select" asp-items="ViewBag.HallSupervisorID">
+                                    <option value="">-- غير محدد --</option>
+                                </select>
+                                <span asp-validation-for="HallSupervisorID" class="text-danger small"></span>
+                            </div>
+                        </div>
+
+                        <div class="border-top pt-3 d-flex gap-2">
+                            <button type="submit" class="btn btn-primary px-4">حفظ التعديلات</button>
+                            <a asp-action="Index" class="btn btn-light px-4 border">إلغاء</a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

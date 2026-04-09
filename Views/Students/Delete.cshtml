@@ -1,0 +1,46 @@
+@model projectweb.Models.Student
+
+@{
+    ViewData["Title"] = "حذف طالب";
+}
+
+<div dir="rtl" class="container-fluid py-3">
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <div class="border-bottom pb-2 mb-3">
+                <h5 class="fw-bold mb-0 text-danger">تأكيد حذف طالب</h5>
+            </div>
+
+            <div class="alert alert-warning p-3 mb-3 border-0 small">
+                <i class="bi bi-exclamation-triangle-fill"></i>
+                <strong>تنبيه:</strong> هل أنت متأكد من حذف الطالب <strong>(@Model.FullName)</strong>؟ سيتم إزالة كافة بياناته من النظام نهائياً.
+            </div>
+
+            <div class="card border border-danger shadow-sm mb-4">
+                <div class="card-body p-0">
+                    <table class="table table-bordered mb-0">
+                        <tbody>
+                            <tr>
+                                <th class="bg-light text-secondary small w-25 px-4 py-2">الاسم</th>
+                                <td class="px-4 py-2 fw-bold">@Model.FullName</td>
+                            </tr>
+                            <tr>
+                                <th class="bg-light text-secondary small px-4 py-2">الرقم القومي</th>
+                                <td class="px-4 py-2" dir="ltr">@Model.NationalId</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <form asp-action="Delete" method="post">
+                @Html.AntiForgeryToken()
+                <input type="hidden" asp-for="StudentId" />
+                <div class="d-flex gap-2">
+                    <button type="submit" class="btn btn-danger px-4">تأكيد الحذف النهائي</button>
+                    <a asp-action="Index" class="btn btn-light border px-4">إلغاء والرجوع</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>

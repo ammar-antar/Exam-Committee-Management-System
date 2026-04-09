@@ -1,0 +1,165 @@
+﻿@model LoginViewModel
+
+@{
+    ViewData["Title"] = "تسجيل الدخول - البوابة الأكاديمية";
+}
+
+<style>
+    body {
+        background-color: #f4f6f9;
+    }
+
+    .academic-navy {
+        background-color: #0c2340 !important;
+    }
+
+    .text-navy {
+        color: #0c2340 !important;
+    }
+
+    .login-card {
+        border: none;
+        border-radius: 12px;
+        box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
+        overflow: hidden;
+    }
+
+    .form-control {
+        border-radius: 6px;
+        padding: 0.55rem 0.8rem;
+        background-color: #fafbfc;
+        border: 1px solid #ced4da;
+        transition: all 0.3s ease;
+        font-size: 0.9rem;
+    }
+
+        .form-control:focus {
+            border-color: #0c2340;
+            box-shadow: 0 0 0 0.25rem rgba(12, 35, 64, 0.15);
+            background-color: #ffffff;
+        }
+
+    .btn-login {
+        background-color: #0c2340;
+        color: #ffffff;
+        border-radius: 6px;
+        padding: 0.5rem 1rem;
+        font-size: 0.95rem;
+        transition: all 0.3s ease;
+    }
+
+        .btn-login:hover {
+            background-color: #071628;
+            color: #ffffff;
+            transform: translateY(-1px);
+            box-shadow: 0 4px 10px rgba(12, 35, 64, 0.15);
+        }
+
+    .btn-register {
+        background-color: transparent;
+        color: #0c2340;
+        border: 1px solid #0c2340;
+        border-radius: 6px;
+        padding: 0.5rem 1rem;
+        font-size: 0.95rem;
+        transition: all 0.3s ease;
+    }
+
+        .btn-register:hover {
+            background-color: #0c2340;
+            color: #ffffff;
+            transform: translateY(-1px);
+            box-shadow: 0 4px 10px rgba(12, 35, 64, 0.15);
+        }
+
+    .custom-alert {
+        border-right: 4px solid #dc3545;
+        background-color: #fff8f8;
+    }
+
+    .separator {
+        display: flex;
+        align-items: center;
+        text-align: center;
+        color: #6c757d;
+        font-size: 0.8rem;
+        margin: 1rem 0;
+    }
+
+        .separator::before,
+        .separator::after {
+            content: '';
+            flex: 1;
+            border-bottom: 1px solid #dee2e6;
+        }
+
+        .separator::before {
+            margin-left: 0.5rem;
+        }
+
+        .separator::after {
+            margin-right: 0.5rem;
+        }
+</style>
+
+<div class="container d-flex align-items-center justify-content-center" style="min-height: 80vh;">
+    <div class="col-12 col-md-8 col-lg-5 mt-3">
+
+        <div class="card login-card">
+            <div class="academic-navy" style="height: 5px;"></div>
+
+            <div class="card-body p-4 text-center">
+
+                <h4 class="fw-bold text-navy mb-1">نظام إدارة لجان الامتحانات</h4>
+                <p class="text-muted small mb-3">البوابة الأكاديمية الموحدة لتسجيل الدخول</p>
+
+                <hr class="text-muted opacity-25 mb-3">
+
+                <form asp-action="Login" method="post" class="text-end">
+                    <div asp-validation-summary="ModelOnly" class="alert custom-alert text-danger small mb-3 py-2 px-3 text-end" role="alert"></div>
+
+                    <div class="mb-3 text-end">
+                        <label asp-for="Email" class="form-label fw-semibold text-secondary small">البريد الإلكتروني الجامعي</label>
+                        <input asp-for="Email" class="form-control text-end" placeholder="مثال: Ahmad@university.edu" dir="rtl" />
+                        <span asp-validation-for="Email" class="text-danger small mt-1 d-block text-end"></span>
+                    </div>
+
+                    <div class="mb-3 text-end">
+                        <label asp-for="Password" class="form-label fw-semibold text-secondary small">كلمة المرور</label>
+                        <input asp-for="Password" class="form-control text-end" type="password" placeholder="••••••••" dir="rtl" />
+                        <span asp-validation-for="Password" class="text-danger small mt-1 d-block text-end"></span>
+                    </div>
+
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                        <div class="form-check">
+                            <input asp-for="IsPrisist" class="form-check-input" id="rememberMe" />
+                            <label class="form-check-label text-secondary small me-2" for="rememberMe">
+                                تذكرني
+                            </label>
+                        </div>
+                        <a href="#" class="text-decoration-none text-navy small fw-semibold">هل نسيت كلمة المرور؟</a>
+                    </div>
+
+                    <div class="d-grid gap-2">
+                        <button type="submit" class="btn btn-login fw-semibold">
+                            تسجيل الدخول
+                        </button>
+                    </div>
+                </form>
+
+                <div class="separator">أو</div>
+
+                <a asp-action="Register" class="btn btn-register w-100 fw-semibold">
+                    إنشاء حساب جديد
+                </a>
+
+            </div>
+        </div>
+
+    </div>
+</div>
+
+@section Scripts {
+    <script src="~/lib/jquery-validation/dist/jquery.validate.min.js"></script>
+    <script src="~/lib/jquery-validation-unobtrusive/jquery.validate.unobtrusive.min.js"></script>
+}
